@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create resume | AI Resume Analyzer</title>
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme; } catch (e) {}
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="builder.js" defer></script>
+</head>
+<body class="builder-page">
+    <header>
+        <nav class="wrap">
+            <a class="logo" href="/"><span>AI</span> Resume Analyzer</a>
+            <div class="links">
+                <a class="pill" href="/">Back to analyzer</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="wrap builder">
+        <form class="panel" id="builder" autocomplete="on">
+            <h1>Create your resume</h1>
+            <p class="note">Fill in what you have. Empty parts are left out.</p>
+            <label class="field">Full name
+                <input name="name" maxlength="120" autocomplete="name">
+            </label>
+            <label class="field">Job title
+                <input name="title" maxlength="120" placeholder="Python Developer">
+            </label>
+            <label class="field">Email
+                <input name="email" maxlength="120" type="email" autocomplete="email">
+            </label>
+            <label class="field">Phone
+                <input name="phone" maxlength="120" type="tel" autocomplete="tel">
+            </label>
+            <label class="field">City and links
+                <input name="links" maxlength="120" placeholder="Pune | github.com/yourname">
+            </label>
+            <label class="field">Summary
+                <textarea name="summary" rows="3" maxlength="3000" placeholder="Two or three lines about you"></textarea>
+            </label>
+            <label class="field">Education
+                <textarea name="education" rows="3" maxlength="3000" placeholder="One item per line"></textarea>
+            </label>
+            <label class="field">Skills
+                <textarea name="skills" rows="3" maxlength="3000" placeholder="Python, SQL, Git, Teamwork"></textarea>
+            </label>
+            <label class="field">Projects
+                <textarea name="projects" rows="3" maxlength="3000" placeholder="One project per line: what you built and the result"></textarea>
+            </label>
+            <label class="field">Experience or internships
+                <textarea name="experience" rows="3" maxlength="3000" placeholder="One item per line"></textarea>
+            </label>
+            <label class="field">Certifications
+                <textarea name="certifications" rows="3" maxlength="3000" placeholder="One item per line"></textarea>
+            </label>
+            <button type="button" class="btn wide" id="save">Print or save as PDF</button>
+            <button type="button" class="link" id="check">Check this resume in the analyzer</button>
+            <p class="note">Your details are not saved. Download the PDF before you leave this page.</p>
+            <p class="error" id="error" role="alert" hidden></p>
+        </form>
+
+        <article class="paper" id="preview" aria-label="Resume preview"></article>
+    </main>
+</body>
+</html>

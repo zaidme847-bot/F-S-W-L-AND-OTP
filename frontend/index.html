@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <script>
+        // Apply the saved theme before the page is drawn, so it does not flash
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme; } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="wrap">
+            <a class="logo" href="#"><span>AI</span> Resume Analyzer</a>
+            <div class="links">
+                <a href="#features">Features</a>
+                <a href="#how">How it works</a>
+                <a href="/builder">Create resume</a>
+                <button type="button" id="theme" class="pill">Dark mode</button>
+                <a class="pill solid" href="#upload">Check resume</a>
+                <button type="button" class="pill" id="logout">Log out</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+<div id="home">
+<section class="hero">
+    <canvas class="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+        <div>
+            <p class="badge">AI-powered career learning</p>
+            <h1>Learn what your resume <em>is missing</em></h1>
+            <p class="lead">Upload it, pick a job, and see what's there, what's missing and what to fix first.</p>
+            <div class="cta">
+                <a href="#upload" class="btn">Check my resume</a>
+                <a href="/builder" class="ghost">Create a resume</a>
+            </div>
+            <p class="members" id="members" hidden><b id="member-count"></b> <span id="member-label"></span></p>
+        </div>
+
+        <!-- Decorative: a sample sheet being scanned -->
+        <div class="sheet" aria-hidden="true">
+            <div class="beam"></div>
+            <b class="s-name">Asha Verma</b>
+            <span class="s-line"><mark style="--d:.6s">asha@example.com</mark></span>
+            <b class="s-head">Skills</b>
+            <span class="s-line"><mark style="--d:1.5s">Python</mark> <mark style="--d:1.8s">Flask</mark> <mark style="--d:2.1s">SQL</mark> <mark style="--d:2.4s">Git</mark></span>
+            <b class="s-head">Projects</b>
+            <i class="bar" style="width:92%"></i><i class="bar" style="width:78%"></i>
+            <span class="s-line">Cut report time by <mark style="--d:3.3s">40%</mark></span>
+            <b class="s-head">Education</b>
+            <i class="bar" style="width:66%"></i>
+            <span class="stamp">Add LinkedIn</span>
+        </div>
+    </div>
+</section>
+
+<section class="wrap" id="upload">
+    <form class="panel" id="form" novalidate>
+        <h2>Check your resume</h2>
+        
+
+        <p class="error" id="error" role="alert" hidden></p>
+        <fieldset class="tabs">
+            <legend>How do you want to add it?</legend>
+            <label><input type="radio" name="source" value="file" checked><span>Upload a file</span></label>
+            <label><input type="radio" name="source" value="text"><span>Paste text</span></label>
+        </fieldset>
+
+        <div id="pane-file">
+            <label class="drop" id="drop">
+                <input type="file" name="resume" id="resume" accept=".pdf,.docx">
+                <span class="doc"></span>
+                <strong id="file-name">Click or drop your resume here</strong>
+                <small>PDF or Word (.docx), up to 5 MB</small>
+            </label>
+        </div>
+        <div id="pane-text">
+            <label class="field">Resume text
+                <textarea name="resume_text" id="resume-text" rows="9" maxlength="20000"></textarea>
+            </label>
+            <button type="button" class="link" id="sample">Fill with a sample resume</button>
+        </div>
+
+        <fieldset class="roles">
+            <legend>Job role</legend>
+        </fieldset>
+
+        <details class="advert">
+            <summary>Compare with a job advert (optional)</summary>
+            <label class="field">Job advert text
+                <textarea name="advert" rows="6" maxlength="20000"></textarea>
+            </label>
+        </details>
+
+        <button type="submit" class="btn wide">Analyze resume</button>
+        <p class="note">Your resume is checked and not stored.</p>
+    </form>
+</section>
+
+<section class="wrap" id="features">
+    <h2 class="title">What you get</h2>
+    <dl class="features">
+        <div><dt><i aria-hidden="true">📊</i>Resume score</dt><dd>An estimate out of 100, with a checklist behind it.</dd></div>
+        <div><dt><i aria-hidden="true">🎯</i>Role match</dt><dd>Your fit for the chosen job, and for every other job listed.</dd></div>
+        <div><dt><i aria-hidden="true">📰</i>Job advert match</dt><dd>Paste an advert to see which of its skills you already show.</dd></div>
+        <div><dt><i aria-hidden="true">✍️</i>Writing check</dt><dd>Looks for action words and results with numbers.</dd></div>
+        <div><dt><i aria-hidden="true">🧠</i>Skill detection</dt><dd>Technical and soft skills, grouped by type.</dd></div>
+        <div><dt><i aria-hidden="true">💾</i>Saved report</dt><dd>Print your results or save them as a PDF.</dd></div>
+    </dl>
+</section>
+
+<section class="wrap" id="how">
+    <h2 class="title">How it works</h2>
+    <ol class="steps">
+        <li><b>Add your resume</b><span>A PDF, a Word file or plain text.</span></li>
+        <li><b>Pick the job</b><span>Choose a role and, if you like, paste the advert.</span></li>
+        <li><b>Fix and recheck</b><span>Work through the tips, then run it again.</span></li>
+    </ol>
+</section>
+
+<div class="loading" id="loading" hidden role="status">
+    <div class="mini"><div class="beam"></div><i></i><i></i><i></i><i></i><i></i></div>
+    <p>Reading your resume…</p>
+</div>
+</div>
+<div id="results" hidden>
+<div class="results-band">
+    <canvas class="net" aria-hidden="true"></canvas>
+    <div class="wrap head">
+        <div>
+            <h1>Your resume results</h1>
+            <p class="file" id="r-file"></p>
+        </div>
+        <div class="actions">
+            <button type="button" class="pill" id="print">Print or save PDF</button>
+            <a class="pill solid" href="#upload">Check another</a>
+        </div>
+    </div>
+</div>
+
+<section class="wrap results">
+    <div class="two">
+        <div class="box center">
+            <div class="ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" class="track"/>
+                    <circle cx="60" cy="60" r="52" class="value" pathLength="100" style="--value: 0"/>
+                </svg>
+                <div><b id="r-score">0</b><small>out of 100</small></div>
+            </div>
+            <h2><mark id="r-verdict"></mark></h2>
+            <p id="r-counts"></p>
+            <p class="note">An estimate from simple checks, not a real company's ATS score.</p>
+        </div>
+
+        <div class="box">
+            <h2>Checklist</h2>
+            <div class="filters" role="group" aria-label="Filter checklist">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-filter="no" aria-pressed="false">To fix</button>
+                <button type="button" data-filter="yes" aria-pressed="false">Passed</button>
+            </div>
+            <ul class="checks">
+                
+            </ul>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>What to fix first</h2>
+        <ul class="tips">
+            <li>All checks passed.</li>
+        </ul>
+    </div>
+
+    <div class="two">
+        <div class="box">
+            <h2 id="r-role"></h2><div id="r-meter"></div><h3>You have</h3><div class="chips" id="r-have"></div><h3>Missing</h3><div class="chips missing" id="r-missing"></div><button type="button" class="link" data-copy="x">Copy missing list</button>
+        </div>
+
+        <div class="box">
+            <h2>All roles</h2>
+            <ul class="compare">
+                
+            </ul>
+        </div>
+    </div>
+
+    
+    <div class="box" id="r-job"><h2 id="r-job-title"></h2><div id="r-job-body"><div id="r-job-meter"></div><h3>In your resume</h3><div class="chips" id="r-job-have"></div><h3>In the advert only</h3><div class="chips missing" id="r-job-missing"></div><p class="note">Add a skill only if you really have it.</p></div></div>
+    <div class="two">
+        <div class="box">
+            <h2>Writing check</h2><h3>Action words used</h3><div class="chips" id="r-verbs"></div><h3>Results with numbers</h3><p id="r-numbers"></p></div>
+<div class="box"><h2>Detected skills</h2><div id="r-skills"></div></div></div>
+    <details class="box">
+        <summary>Show the text we read</summary>
+        <textarea id="r-text" rows="16" readonly aria-label="Text read from your resume"></textarea>
+    </details>
+</section>
+</div>
+</main>
+
+    <footer>&copy; 2026 AI Resume Analyzer | BCA Final Year Project</footer>
+<script src="app.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>
